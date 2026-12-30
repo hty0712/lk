@@ -3,6 +3,12 @@ LOCAL_DIR := $(GET_LOCAL_DIR)
 WITH_DISABLE_AVB_VERIFICATION := 1
 
 TARGET := k6895v1_64
+DROIDBOOT_PLATFORM := GX4
+
+# Toolchain compatibility (GCC 14+ turns these into hard errors by default,
+# and Ubuntu GCC enables stack protector by default)
+GLOBAL_COMPILEFLAGS += -Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration -Wno-error=int-conversion
+GLOBAL_COMPILEFLAGS += -fno-stack-protector
 
 ifeq ($(LK_AS), BL2_EXT)
 BOOT_APP ?= bl2_ext
@@ -19,7 +25,8 @@ BOOT_APP ?= mt_boot
 MODULE_DEPS += app/fastboot \
 	app/fastboot/device_lock \
 	app/fastboot/flash \
-	app/fastboot/usb
+	app/fastboot/usb \
+	app/droidboot_gui
 endif
 
 MODULE_DEPS += app/$(BOOT_APP)

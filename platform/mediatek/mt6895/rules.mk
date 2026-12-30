@@ -32,6 +32,7 @@ endif
 
 MODULE_SRCS += \
 	platform/$(PLATFORM)/common/charger/mt6375_charger.c \
+	platform/$(PLATFORM)/common/charger/sm5602_fg.c \
 	platform/$(PLATFORM)/common/debug/dynamic_log.c \
 	platform/$(PLATFORM)/common/init.c \
 	platform/$(PLATFORM)/common/pmic/mt6363/mt6363_keys.c \

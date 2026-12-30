@@ -108,6 +108,24 @@ u32 mt_disp_get_vram_size(void)
     return DISP_GetVRamSize();
 }
 
+void mtkfb_draw_block(unsigned int x, unsigned int y, unsigned int w,
+                                unsigned int h, unsigned int color)
+{
+    unsigned int i = 0;
+    unsigned int j = 0;
+    void *start_addr = (void *)((u64)fb_addr+CFG_DISPLAY_ALIGN_WIDTH*4*y+x*4);
+    unsigned int pitch = CFG_DISPLAY_ALIGN_WIDTH*4;
+    unsigned int *line_addr = start_addr;
+
+    for (j = 0; j < h; j++) {
+        line_addr = start_addr;
+        for (i = 0; i < w; i++)
+            line_addr[i] = color;
+
+        start_addr += pitch;
+    }
+}
+
 static void _mtkfb_draw_block(u64 addr, unsigned int x, unsigned int y, unsigned int w,
                                 unsigned int h, unsigned int color)
 {

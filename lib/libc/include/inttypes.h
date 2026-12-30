@@ -25,6 +25,7 @@
 
 #define PRIu32 "u"
 #define PRIx32 "x"
+#define PRIX32 "X"
 #define PRIi32   "I32i"
 #define PRId32 "d"
 

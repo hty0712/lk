@@ -34,6 +34,10 @@
 
 LCM_DRIVER *lcm_driver_list[] = {
 
+#if defined(L16_42_02_0A_DSC_VDO)
+        &l16_42_02_0a_dsc_vdo_lcm_drv,
+#endif
+
 //prize hjw  for panel 20220606 start
 #if defined(TD4310_FHD2160_DSI_VDO_DZX)
 	&td4310_fhd2160_dsi_vdo_dzx_lcm_drv,

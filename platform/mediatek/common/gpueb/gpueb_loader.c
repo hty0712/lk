@@ -157,7 +157,6 @@ status_t platform_load_gpueb(void *fdt)
     char part_name[8] = "gpueb";
     addr_t gpueb_img;
     unsigned int gpueb_imgsize;
-    struct __smccc_res res;
 #if GPUEB_XFILE_SUPPORT
     unsigned char *img;
     addr_t gpueb_xfile;
@@ -387,18 +386,14 @@ status_t platform_load_gpueb(void *fdt)
     write32(GPUEB_WARM_BOOT, 0x0);
     LTRACEF("%s: ram_console_is_abnormal_boot = 0x%x\n", MOD, 0x0);
 
-    /* Pass gpueb_shared_addr_pa to TF-A */
-    __smc_conduit(MTK_SIP_BL_TINYSYS_GPUEB_CONTROL,
-            GPUEB_SMC_BL_OP_SHAREDRAM,
-            gpueb_shared_addr_pa, 0, 0, 0,
-            0, 0, &res);
-    if ((int) res.a0 < 0) {
-        dprintf(CRITICAL, "%s: [GPUEB-SHARED] Invalid DRAM addr(0x%llx)\n",
-            MOD, gpueb_shared_addr_pa);
-    } else {
-        dprintf(CRITICAL, "%s: [GPUEB-SHARED] Pass DRAM addr(0x%llx) by SMC\n",
-            MOD, gpueb_shared_addr_pa);
-    }
+    /*
+     * Pass shared DRAM address to GPUEB firmware through GPR18.
+     * This matches the stock LK implementation (the SMC based hand-off does
+     * not exist in stock LK and is not needed by the device GPUEB firmware).
+     */
+    write32(GPUEB_SHARED_DRAM_ADDR, (unsigned int)gpueb_shared_addr_pa);
+    LTRACEF("%s: GPUEB_SHARED_DRAM_ADDR(0x%08lx): 0x%x\n",
+        MOD, GPUEB_SHARED_DRAM_ADDR, read32(GPUEB_SHARED_DRAM_ADDR));
 
     /* GPUMPU set info */
     gpumpu_addr_pa = gpumpu_addr_pa >> PAGE_SHIFT;

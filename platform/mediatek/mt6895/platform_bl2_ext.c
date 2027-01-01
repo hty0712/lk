@@ -54,6 +54,9 @@
 #define LOCAL_TRACE 1
 
 #define BOOT_TAG_BOOT_TIME      0x88610007
+
+extern int primary_display_setbacklight(unsigned int level);
+
 static struct boot_tag_boot_time {
     lk_time_t bl2_boot_time;
     lk_time_t bl2_ext_boot_time;
@@ -205,6 +208,13 @@ void platform_init(void)
     }
 
     PROFILING(leds_on());
+
+    /* Match stock LK: boot logo is shown at backlight level 1024 (the LED
+     * framework default of 40% * 255 is too dim through the ktz8863a remap).
+     */
+    if (platform_get_boot_mode() == NORMAL_BOOT ||
+        platform_get_boot_mode() == ALARM_BOOT)
+        primary_display_setbacklight(1024);
 
     PROFILING(dvfs_init(fdt));
 

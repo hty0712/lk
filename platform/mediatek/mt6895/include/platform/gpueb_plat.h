@@ -19,11 +19,13 @@
 #define GPUEB_PERI_DUMP_SUPPORT         1
 #define GPUEB_SYARAM_DATA_SUPPORT       1
 #define GPU_EB_EXT_DATA_DUMP_SUPPORT    1
-#if GPUEB_AEE_LK_EXP
-#define GPUEB_XFILE_SUPPORT             1
-#else
+/*
+ * Stock LK (and the GPUEB firmware shipped on this device) does raw copy of
+ * the gpueb partition image, there is no ptimg/XFILE wrapper.  Enabling
+ * XFILE parsing made LK bail out without starting GPUEB, which broke the
+ * GPU (mali/ged) on the kernel side.  Keep it disabled to match stock.
+ */
 #define GPUEB_XFILE_SUPPORT             0
-#endif
 #define IGNORE_SRAM_VALID_CHECK         1
 #define NEED_MFG1_PWR_CHECK             0
 #define GPUEB_SRAM_RESET_BY_HWGRST      1
@@ -97,6 +99,7 @@
 #define GPUEB_LAST_PCLRSP               GPUEB_GPR21
 #define GPUEB_LAST_TBUF                 GPUEB_GPR22
 #define GPUEB_WARM_BOOT                 GPUEB_GPR23
+#define GPUEB_SHARED_DRAM_ADDR          GPR_BASE_ADDR(18)
 
 #define GPUEB_CKCTRL_BASE               GPUEB_REG_ADDR(0x0200)
 #define GPUEB_INTC_BASE                 GPUEB_REG_ADDR(0x0300)
@@ -193,8 +196,8 @@
 #define GPUEB_MEM_UPPER_BOUND           0x340000000 // 13GB
 #define GPUEB_FW_MEM_SIZE               0x00100000  // 1MB
 #define GPUEB_SHARED_MEM_SIZE           0x00200000  // 2MB
-#define GPUMPU_MEM_SIZE                 0x0         // 4MB -> 0MB, need to align DTS/GPUEB setting
-#define GPU_FW_PRV_HEAP                 0x00400000  // 16MB -> 4MB, need to align DTS/GPUEB setting
+#define GPUMPU_MEM_SIZE                 0x00400000  // 4MB (stock LK reserves 0x1400000 total)
+#define GPU_FW_PRV_HEAP                 0x01000000  // 16MB (stock LK reserves 0x1400000 total)
 
 #define PT_MAGIC                        0x58901690
 #define PT_ID_GPUEB_FW                  1

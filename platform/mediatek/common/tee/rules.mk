@@ -31,8 +31,21 @@ MODULE_DEFINES += CFG_MICROTRUST_TEE_LOG_ENC_DISABLE=1
 else
 MODULE_DEFINES += CFG_MICROTRUST_TEE_LOG_ENC_DISABLE=0
 endif
+# TEE secure storage selection:
+# CFG_RPMB_SET_KEY=1 -> hardware RPMB (ISEE_FLAGS_SECURE_STORAGE_RPMB)
+# CFG_RPMB_SET_KEY=0 -> virtual/FS storage in /mnt/vendor/persist/rpmb
+# Must match stock LK, otherwise TEE gatekeeper storage is empty and
+# /data decryption fails.
+ifeq ($(MICROTRUST_TEE_RPMB_SET_KEY),yes)
+MODULE_DEFINES += CFG_RPMB_SET_KEY=1
+else
 MODULE_DEFINES += CFG_RPMB_SET_KEY=0
+endif
+ifeq ($(MICROTRUST_TEE_RPMB_SET_KEY_DELAY),yes)
+MODULE_DEFINES += CFG_RPMB_SET_KEY_DELAY=1
+else
 MODULE_DEFINES += CFG_RPMB_SET_KEY_DELAY=0
+endif
 endif
 
 #prize add by lipengpeng 20220704 end 

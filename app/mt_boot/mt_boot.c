@@ -165,6 +165,8 @@ static void boot_mode_cmdline(void)
     }
 }
 
+extern void xiaomi_hwid_append_cmdline(void);
+
 static void androidboot_cmdline(void)
 {
     #define TMPBUF_SIZE 100
@@ -192,6 +194,10 @@ static void androidboot_cmdline(void)
         LTRACEF("snprintf error.\n");
     else
         kcmdline_append(tmpbuf);
+
+    /* Xiaomi mi_hwid parameters (androidboot.hwc/hwlevel/hwversion, sku,
+     * hwid.* module params), see xiaomi_hwid.c */
+    xiaomi_hwid_append_cmdline();
 }
 
 int boot_linux_fdt(void *kernel, unsigned int *tags,
@@ -854,8 +860,10 @@ void mt_boot_entry(const struct app_descriptor *app, void *args)
     wait_for_boot_linux();
     /* Will not return */
     mtk_wdt_config(0);
-    droidboot_init();
-    droidboot_show_dualboot_menu();
+    /* Do not run droidboot_gui/ABM here: it would initialize LVGL and paint
+     * its empty dark screen over the boot logo, which is what caused the
+     * grey screen before Android boots.
+     */
     boot_linux_from_storage();
 }
 

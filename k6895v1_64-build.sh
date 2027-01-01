@@ -4,7 +4,7 @@ set -e
 TOOLCHAIN="${TOOLCHAIN:-aarch64-linux-gnu-}"
 JOBS="${JOBS:-$(nproc)}"
 
-make k6895v1_64 LK_AS=BL2_EXT ARCH_arm64_TOOLCHAIN_PREFIX="$TOOLCHAIN" -j"$JOBS"
+make k6895v1_64 LK_AS=BL2_EXT TEE=teei ARCH_arm64_TOOLCHAIN_PREFIX="$TOOLCHAIN" -j"$JOBS"
 ./mkimage build-k6895v1_64/lk.bin ./bl2_ext.cfg > build-k6895v1_64/lk-bl2_ext.img
 
 make k6895v1_64 LK_AS=AEE ARCH_arm64_TOOLCHAIN_PREFIX="$TOOLCHAIN" -j"$JOBS"

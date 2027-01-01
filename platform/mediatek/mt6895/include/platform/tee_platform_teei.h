@@ -25,3 +25,8 @@
 /* Secure IRQ used in TEE */
 #define TEE_REV_IRQ_NO    (220)
 
+/* SPI device index passed to TEE (tee_dev[4].param[0]) for the fingerprint
+ * TA. Stock xaga/MT6895 LK passes 63 (the generic MTK default 74 breaks
+ * Goodix fingerprint TA SPI access: detect sensor failed). */
+#define TEE_SPI_INDEX     (63)
+

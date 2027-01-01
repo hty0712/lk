@@ -172,7 +172,12 @@ endif
 
 #SCP
 SCP_CORE_NUMS := 1
-SCP_RESERVED_SHARE_DRAM_SIZE := 0x003A0000
+# NOTE: must make SCP_SHAREDRAM_SIZE (= this + SCP_DUMP_SIZE) 0x6A2000 to match
+# the stock LK (verified in the stock binary: mblock_alloc 0x6a2000 for
+# "reserve-memory-scp_share"). The kernel BUGs in scp_reserve_memory_ioremap
+# when the SCP reserved mblock is smaller than the sum of the DT scp_mem_tbl
+# entries (0x6A1900 incl. the 0x300000 secure dump area).
+SCP_RESERVED_SHARE_DRAM_SIZE := 0x003A2000
 MTK_TINYSYS_SCP_SECURE_DUMP := yes
 SCP_DUMP_SIZE := 0x300000 #L2TCM:1.5MB, DRAM:1MB, L1C:256KB, REG:15KB, TBUF:1KB
 SCP_SECURE_DOMAIN := 3    #set to SCP0

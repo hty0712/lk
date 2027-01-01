@@ -102,8 +102,16 @@ int get_total_logo_images_entries(int total_logos)
     else if ((total_logos % (LOGOS_COUNT_NORMAL + LOGOS_COUNT_FAST_CHARGING +
                 LOGOS_COUNT_WIRELESS)) == 0)
         return (LOGOS_COUNT_NORMAL + LOGOS_COUNT_FAST_CHARGING + LOGOS_COUNT_WIRELESS);
-    else
-        return CHECK_LOGO_BIN_ERROR;
+    else {
+        /*
+         * ODM logo tables (e.g. xaga logo.bin with 61 entries) do not use
+         * the fixed MTK group sizes.  Treat the whole table as one group so
+         * that logo indices are used directly, matching stock LK behavior.
+         */
+        dprintf(INFO, "%s: unknown logo count %d, use single group\n",
+                __func__, total_logos);
+        return total_logos;
+    }
 }
 
 int calculate_logo_offset(unsigned int index, void *dec_logo_addr,

@@ -29,7 +29,8 @@ MODULE_SRCS += \
 	$(LOCAL_DIR)/met.c \
 	$(LOCAL_DIR)/meta.c \
 	$(LOCAL_DIR)/mt_boot.c\
-	$(LOCAL_DIR)/serialno.c
+	$(LOCAL_DIR)/serialno.c \
+	$(LOCAL_DIR)/xiaomi_hwid.c
 
 ifeq ($(MTK_DM_OTA),yes)
 MODULE_SRCS += \
@@ -43,6 +44,7 @@ MODULE_DEPS += \
 	lib/dpc \
 	lib/kcmdline \
 	lib/mblock \
+	lib/pl_boottags \
 	$(LOCAL_DIR)/avb \
 	platform/$(PLATFORM)/common/aee \
 	platform/$(PLATFORM)/common/atm \

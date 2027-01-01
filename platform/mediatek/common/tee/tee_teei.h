@@ -178,7 +178,11 @@ struct tee_keys {
 
 #ifdef CFG_MICROTRUST_FP_SUPPORT
 /*before use spi on TEE, set right SPI_INDEX for current platform */
+#ifdef TEE_SPI_INDEX
+#define SPI_INDEX   TEE_SPI_INDEX
+#else
 #define SPI_INDEX   74
+#endif
 
 //#define DEBUG_ENABLE
 #ifdef DEBUG_ENABLE
